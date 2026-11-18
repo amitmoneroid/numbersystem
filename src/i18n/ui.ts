@@ -168,6 +168,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Privacy Policy', href: '/privacy-policy/' },
       { label: 'Terms & Conditions', href: '/terms/' },
+      { label: 'Editorial policy', href: '/editorial-policy/' },
     ],
     analytics: 'Analytics settings',
     copyright: '© 2026 NumSys Converter. All rights reserved.',
@@ -210,6 +211,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Política de privacidad', href: '/privacy-policy/' },
       { label: 'Términos y condiciones', href: '/terms/' },
+      { label: 'Política editorial', href: '/editorial-policy/' },
     ],
     analytics: 'Ajustes de analítica',
     copyright: '© 2026 NumSys Converter. Todos los derechos reservados.',
@@ -252,6 +254,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Politique de confidentialité', href: '/privacy-policy/' },
       { label: 'Conditions générales', href: '/terms/' },
+      { label: 'Charte éditoriale', href: '/editorial-policy/' },
     ],
     analytics: 'Paramètres d’analyse',
     copyright: '© 2026 NumSys Converter. Tous droits réservés.',
@@ -294,6 +297,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Datenschutzerklärung', href: '/privacy-policy/' },
       { label: 'Allgemeine Geschäftsbedingungen', href: '/terms/' },
+      { label: 'Redaktionelle Grundsätze', href: '/editorial-policy/' },
     ],
     analytics: 'Analyse-Einstellungen',
     copyright: '© 2026 NumSys Converter. Alle Rechte vorbehalten.',
@@ -336,6 +340,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Política de privacidade', href: '/privacy-policy/' },
       { label: 'Termos e condições', href: '/terms/' },
+      { label: 'Política editorial', href: '/editorial-policy/' },
     ],
     analytics: 'Definições de análise',
     copyright: '© 2026 NumSys Converter. Todos os direitos reservados.',
@@ -378,6 +383,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     legalLinks: [
       { label: 'Informativa sulla privacy', href: '/privacy-policy/' },
       { label: 'Termini e condizioni', href: '/terms/' },
+      { label: 'Politica editoriale', href: '/editorial-policy/' },
     ],
     analytics: 'Impostazioni analisi',
     copyright: '© 2026 NumSys Converter. Tutti i diritti riservati.',

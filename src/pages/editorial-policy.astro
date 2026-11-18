@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { publisher, siteLastUpdated } from '../data/site';
+
+const pageTitle = 'Editorial Policy – How NumSys Writes and Checks Its Guides';
+const pageDescription =
+  'Who writes the NumSys number system guides, how every worked example is recomputed, how corrections are handled, how AI tools are used, and how advertising is kept out of editorial decisions.';
+const pageCanonical = 'https://numbersystemconverter.com/editorial-policy/';
+const pageKeywords =
+  'editorial policy, how we check number conversions, content corrections, AI disclosure, advertising disclosure, number system converter sources';
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalURL={pageCanonical}
+  keywords={pageKeywords}
+>
+  <Navbar />
+
+  <main id="main">
+    <section class="hero-band mesh-gradient">
+      <div class="page-container hero-content">
+        <span class="eyebrow hero-eyebrow">Editorial standards</span>
+        <h1 class="display-xl hero-headline">Number System Converter Editorial Policy.</h1>
+        <p class="body-lg hero-lead">
+          Who writes these pages, how every worked example is checked, how mistakes are corrected, and why advertising never decides what a guide says.
+        </p>
+        <p class="last-updated caption-mono">Published: October 14, 2026 · Reviewed: November 18, 2026</p>
+      </div>
+    </section>
+
+    <section class="band-canvas-soft section-band">
+      <div class="page-container">
+        <article class="prose">
+
+          <div class="prose-section">
+            <h2 class="display-sm">Who writes and reviews these pages.</h2>
+            <p class="body-md">
+              Every guide on this site is written and reviewed by the <strong>{publisher.editorialTeam}</strong>. The site is published and maintained by {publisher.name}, which also builds the converter itself — the writer, the reviewer and the person who fixes a reported bug are on the same small team, not separate agencies.
+            </p>
+            <p class="body-md">
+              Each guide shows its own publication and review dates at the top of the page. If a page has not been re-checked, the date says so; we do not reset dates to look fresh. There are no guest posts, no sponsored articles and no outsourced writer pool.
+            </p>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">What we publish, and what we deliberately do not.</h2>
+            <p class="body-md">
+              The site covers three things and stops there: the Indian and International naming of large numbers, base conversion from radix 2 to 36, and the numbering schemes that share the same vocabulary (such as the INS codes printed on food labels). Keeping the scope narrow is deliberate — it is the only way a small team can check every claim.
+            </p>
+            <p class="body-md">
+              We do not publish pages that exist only to repeat a number back to a search engine, we do not mass-generate one page per figure, and we do not publish a table we have not recomputed. A page earns its place only when it answers a question the converter alone cannot: why two systems disagree, which step people get wrong, and how to check the answer by hand.
+            </p>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">How a guide is built, step by step.</h2>
+            <ol class="prose-list">
+              <li><strong>Start from a real question.</strong> Each page is written around a question people actually ask — for example why Spanish "billón" does not mean billion, or why remainders are read bottom-to-top.</li>
+              <li><strong>Read the values from one source.</strong> Scale values come from a single reference table in the site data: lakh 10⁵, crore 10⁷, arab 10⁹, kharab 10¹¹, neel 10¹³, padma 10¹⁵, shankh 10¹⁷, and million 10⁶, billion 10⁹, trillion 10¹², quadrillion 10¹⁵, quintillion 10¹⁸. The converter, the tables and the prose all read the same numbers, so one correction fixes every place they appear.</li>
+              <li><strong>Recompute every example.</strong> Each worked conversion is run through the converter on the same page before publication. A guide that says 156₁₀ = 10011100₂ is checked against the tool, not typed from memory.</li>
+              <li><strong>Check the answer in reverse.</strong> Base conversions are expanded back to decimal (128 + 16 + 8 + 4 = 156). Naming conversions are checked against the anchors 1 million = 10 lakh, 1 billion = 1 arab = 100 crore, and 1 trillion = 1 lakh crore.</li>
+              <li><strong>Cite a primary source for any convention.</strong> Where a page states that a country or standards body uses a particular scale, the source is linked. We do not cite other calculator sites.</li>
+            </ol>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">The standards we follow.</h2>
+            <p class="body-md">
+              Naming and grouping conventions are checked against the bodies that define them rather than against secondary explanations:
+            </p>
+            <ul class="prose-list">
+              <li><a href="https://www.bipm.org/en/committees" target="_blank" rel="noopener noreferrer">BIPM / CGPM</a> for the short-scale definition of billion and trillion.</li>
+              <li><a href="https://www.iso.org/standard/76921.html" target="_blank" rel="noopener noreferrer">ISO 80000-1</a> for quantity, prefix and scale conventions.</li>
+              <li><a href="https://www.nist.gov/pml/special-publication-811" target="_blank" rel="noopener noreferrer">NIST SP 811</a> for number and unit style.</li>
+              <li><a href="https://standards.ieee.org/ieee/754/6210/" target="_blank" rel="noopener noreferrer">IEEE 754</a> for binary floating-point limits and fractions.</li>
+              <li><a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR</a> for locale digit grouping.</li>
+              <li><a href="https://www.fao.org/fao-who-codexalimentarius/" target="_blank" rel="noopener noreferrer">Codex Alimentarius</a> for INS food-additive codes.</li>
+            </ul>
+            <p class="body-md">
+              Where sources genuinely disagree — Portuguese long scale in Portugal versus short scale in Brazil, for example — the page states both conventions instead of picking one and hiding the conflict.
+            </p>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">How we use AI tools.</h2>
+            <p class="body-md">
+              We use AI tools the way we use a spell-checker and a calculator: as drafting and checking aids, not as authors of record. A draft may be produced with AI assistance, but no page is published until a human editor has read it, recomputed the examples against the converter, and confirmed that every stated convention matches a source linked on the page.
+            </p>
+            <p class="body-md">
+              AI output never supplies a citation. Sources are opened and read before they are linked, and an unsourced claim is either sourced or removed. Because the arithmetic is the product, a wrong number is treated as a publication-blocking error rather than a typo.
+            </p>
+          </div>
+
+          <div class="prose-section" id="corrections">
+            <h2 class="display-sm">Corrections policy.</h2>
+            <p class="body-md">
+              Numbers are the whole value of this site, so errors are handled in the open. If a conversion, table value or stated convention is wrong, email <a href="mailto:feedback@numbersystemconverter.com?subject=Correction%20request">feedback@numbersystemconverter.com</a> with the URL and the value you believe is wrong.
+            </p>
+            <ul class="prose-list">
+              <li>Reports are acknowledged and checked against the reference table, normally within five working days.</li>
+              <li>Confirmed errors are fixed at the data level first, so the converter, the tables and every guide that quotes the value are corrected together.</li>
+              <li>The page's reviewed date is updated, and a material change to a published figure is noted on the page rather than edited silently.</li>
+              <li>If a report turns out to be a misunderstanding of the two naming systems, the page is rewritten so the next reader does not hit the same confusion.</li>
+            </ul>
+          </div>
+
+          <div class="prose-section" id="funding">
+            <h2 class="display-sm">Funding and advertising.</h2>
+            <p class="body-md">
+              The converter is free, has no paywall and no account requirement. Hosting, development and writing are funded by {publisher.name} and by advertising served by Google AdSense. The cookie and consent details are set out in the <a href="/privacy-policy/#advertising">privacy policy</a>.
+            </p>
+            <p class="body-md">
+              Advertising has no influence on editorial decisions. We do not publish sponsored guides, we do not accept payment for a mention, and we run no affiliate links. Ads are placed around the content and never inside the converter output, and because every calculation runs in the browser, no advertiser receives the numbers a visitor types.
+            </p>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">Linking and independence.</h2>
+            <p class="body-md">
+              Outbound links are limited to standards bodies, regulators, primary documentation and the sources a claim depends on. The only commercial link on the site is the credit to {publisher.name} in the footer and on the <a href="/about/">about page</a>, which discloses that the publisher built the tool. We do not trade links, and we do not accept paid placements in exchange for a mention.
+            </p>
+          </div>
+
+          <div class="prose-section">
+            <h2 class="display-sm">How to reach the editors.</h2>
+            <p class="body-md">
+              Corrections, source suggestions and questions about method go to <a href="mailto:feedback@numbersystemconverter.com">feedback@numbersystemconverter.com</a>. General enquiries go to <a href="mailto:hello@numbersystemconverter.com">hello@numbersystemconverter.com</a>, or use the <a href="/contact/">contact page</a>. The publisher's method notes, including the reference table, are summarised on the <a href="/about/#method">about page</a>.
+            </p>
+            <p class="body-md">
+              This policy is reviewed alongside the guides. Last reviewed:
+              <time datetime={siteLastUpdated}>6 November 2026</time>.
+            </p>
+          </div>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .hero-band {
+    padding: var(--spacing-section) var(--spacing-lg) var(--spacing-6xl);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-canvas-soft);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .hero-eyebrow {
+    color: var(--color-violet);
+    margin-bottom: 0;
+  }
+
+  .hero-headline {
+    color: var(--color-ink);
+  }
+
+  .hero-lead {
+    color: var(--color-body);
+    max-width: 620px;
+  }
+
+  .last-updated {
+    color: var(--color-mute);
+    margin-top: 0;
+  }
+
+  .section-band {
+    padding: var(--spacing-5xl) var(--spacing-lg);
+  }
+
+  .prose {
+    max-width: 720px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4xl);
+  }
+
+  .prose-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .prose-section h2 {
+    color: var(--color-ink);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .prose-section p {
+    color: var(--color-body);
+  }
+
+  .prose-section strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .prose-section a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .prose-section a:hover {
+    color: var(--color-link-deep);
+  }
+
+  .prose-list {
+    padding-left: var(--spacing-lg);
+    margin: var(--spacing-sm) 0;
+    color: var(--color-body);
+    font-size: 16px;
+    line-height: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .prose-list strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+</style>

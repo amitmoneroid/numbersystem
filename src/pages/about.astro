@@ -97,7 +97,7 @@ const pageKeywords = 'about number system converter, indian international number
               <span class="clarity-label">Free, no account required</span>
             </div>
             <p class="body-sm" style="color: var(--color-body);">
-              No sign-up, no usage limit and no paywall on the features published today. The tool is funded by its publisher, Spaarc Digital, not by advertising inside the converter.
+              No sign-up, no usage limit and no paywall on the features published today. Hosting and writing are funded by the publisher, Spaarc Digital, and by advertising served by Google AdSense. Ads sit outside the converter output, and because every calculation runs in your browser, no advertiser ever receives the numbers you enter.
             </p>
           </div>
 
@@ -205,6 +205,19 @@ const pageKeywords = 'about number system converter, indian international number
           and <a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR</a> for locale digit grouping.
           Page last reviewed: <time datetime="2026-11-06">6 November 2026</time>.
         </p>
+
+        <div class="publisher-note card shadow-level-2" id="publisher">
+          <h3 class="display-sm">Who publishes this site, and how it is funded</h3>
+          <p class="body-sm">
+            NumSys is published and maintained by <strong>Spaarc Digital</strong>, a web studio that builds browser-based tools. The same team writes, checks and updates the guides on this site; there is no separate content agency and no outsourced writer pool.
+          </p>
+          <p class="body-sm">
+            The converter is free and has no paywall. Hosting and writing are paid for by Spaarc Digital and by advertising served by Google AdSense. Advertising never changes what a guide says: no guide is sponsored, there are no paid placements, and no affiliate links appear in the articles.
+          </p>
+          <p class="body-sm">
+            Corrections go to <a href="mailto:feedback@numbersystemconverter.com">feedback@numbersystemconverter.com</a> and are handled under the <a href="/editorial-policy/#corrections">corrections policy</a>. The full process for writing, sourcing and reviewing a page is published in the <a href="/editorial-policy/">editorial policy</a>, and the data handling is described in the <a href="/privacy-policy/">privacy policy</a>.
+          </p>
+        </div>
       </div>
     </section>
   </main>
@@ -295,6 +308,32 @@ const pageKeywords = 'about number system converter, indian international number
   .feature-card h3 {
     color: var(--color-ink);
     margin-bottom: var(--spacing-sm);
+  }
+
+  /* ════════════ PUBLISHER NOTE ════════════ */
+  .publisher-note {
+    max-width: 760px;
+    margin: var(--spacing-2xl) auto 0;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .publisher-note h3 {
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .publisher-note p {
+    color: var(--color-body);
+    margin: 0;
+  }
+
+  .publisher-note a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* ════════════ CLARITY GRID ════════════ */

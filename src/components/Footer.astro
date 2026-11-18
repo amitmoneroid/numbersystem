@@ -10,6 +10,7 @@ import {
   translatedPaths,
 } from '../i18n/routing';
 import { footerUi } from '../i18n/ui';
+import { formatReviewDate, siteLastUpdated } from '../data/site';
 
 interface Props {
   /** Current page locale. Defaults to English. */
@@ -26,6 +27,7 @@ const languageOptions = locales.map((code) => ({
 }));
 // Only offer locale links where a translated version of this page exists.
 const showLanguages = translatedPaths.has(canonicalPath(Astro.url.pathname));
+const reviewDateLabel = formatReviewDate(locale, siteLastUpdated);
 ---
 
 <footer class="footer">
@@ -84,7 +86,7 @@ const showLanguages = translatedPaths.has(canonicalPath(Astro.url.pathname));
     </div>
   </div>
   <div class="page-container footer-bottom">
-    <p class="footer-copy">{t.copyright} &nbsp;·&nbsp; {t.lastUpdated} <time datetime="2026-11-06">6 November 2026</time></p>
+    <p class="footer-copy">{t.copyright} &nbsp;·&nbsp; {t.lastUpdated} <time datetime={siteLastUpdated}>{reviewDateLabel}</time></p>
     <p class="footer-powered">
       {t.poweredBy} <a href="https://www.spaarcdigital.com/" target="_blank" rel="noopener noreferrer">Spaarc Digital</a>
     </p>
