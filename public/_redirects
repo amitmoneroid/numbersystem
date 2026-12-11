@@ -11,11 +11,28 @@
 /terms https://numbersystemconverter.com/terms/ 301
 /knowledge-catalog https://numbersystemconverter.com/knowledge-catalog/ 301
 /knowledge-catalog/number-system-converter-with-steps https://numbersystemconverter.com/knowledge-catalog/number-system-converter-with-steps/ 301
-/knowledge-catalog/number-system-conversion-calculator-with-solution https://numbersystemconverter.com/knowledge-catalog/number-system-conversion-calculator-with-solution/ 301
-/knowledge-catalog/number-system-conversion-pdf https://numbersystemconverter.com/knowledge-catalog/number-system-conversion-pdf/ 301
 /knowledge-catalog/base-converter-calculator https://numbersystemconverter.com/knowledge-catalog/base-converter-calculator/ 301
 /knowledge-catalog/number-system-conversion-table https://numbersystemconverter.com/knowledge-catalog/number-system-conversion-table/ 301
-/knowledge-catalog/international-numbering-system-food-additives https://numbersystemconverter.com/knowledge-catalog/international-numbering-system-food-additives/ 301
+
+# Consolidated guides. The calculator-with-solution page merged into the
+# worked-examples guide, and the PDF page merged into the table page.
+/knowledge-catalog/number-system-conversion-calculator-with-solution https://numbersystemconverter.com/knowledge-catalog/number-system-converter-with-steps/ 301
+/knowledge-catalog/number-system-conversion-pdf https://numbersystemconverter.com/knowledge-catalog/number-system-conversion-table/ 301
+
+# Off-topic INS guide removed; send its inbound links to the catalog.
+/knowledge-catalog/international-numbering-system-food-additives https://numbersystemconverter.com/knowledge-catalog/ 301
+
+# Auto-translated locale homes removed; send any inbound link home.
+/es https://numbersystemconverter.com/ 301
+/es/ https://numbersystemconverter.com/ 301
+/fr https://numbersystemconverter.com/ 301
+/fr/ https://numbersystemconverter.com/ 301
+/de https://numbersystemconverter.com/ 301
+/de/ https://numbersystemconverter.com/ 301
+/pt https://numbersystemconverter.com/ 301
+/pt/ https://numbersystemconverter.com/ 301
+/it https://numbersystemconverter.com/ 301
+/it/ https://numbersystemconverter.com/ 301
 
 # Consolidated guide: /number-system-converter-online/ duplicated the homepage
 # and /with-steps/ for the same intent. Keep one canonical target per query.

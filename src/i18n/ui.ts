@@ -141,24 +141,16 @@ export const footerUi: Record<Locale, FooterUi> = {
     learnLinks: [
       { label: 'Knowledge Catalog', href: '/knowledge-catalog/' },
       {
-        label: 'Converter with steps',
+        label: 'Worked examples',
         href: '/knowledge-catalog/number-system-converter-with-steps/',
-      },
-      {
-        label: 'Calculator with solution',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
       },
       {
         label: 'Base converter calculator',
         href: '/knowledge-catalog/base-converter-calculator/',
       },
       {
-        label: 'Conversion table',
+        label: 'Table & PDF',
         href: '/knowledge-catalog/number-system-conversion-table/',
-      },
-      {
-        label: 'Conversion PDF',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
       },
     ],
     pageLinks: [
@@ -189,7 +181,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Calculadora con solución',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
+        href: '/knowledge-catalog/number-system-converter-with-steps/',
       },
       {
         label: 'Calculadora de bases',
@@ -201,7 +193,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'PDF de conversión',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
+        href: '/knowledge-catalog/number-system-conversion-table/',
       },
     ],
     pageLinks: [
@@ -232,7 +224,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Calculatrice avec solution',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
+        href: '/knowledge-catalog/number-system-converter-with-steps/',
       },
       {
         label: 'Calculatrice de bases',
@@ -244,7 +236,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'PDF de conversion',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
+        href: '/knowledge-catalog/number-system-conversion-table/',
       },
     ],
     pageLinks: [
@@ -275,7 +267,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Rechner mit Lösungsweg',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
+        href: '/knowledge-catalog/number-system-converter-with-steps/',
       },
       {
         label: 'Basisrechner',
@@ -287,7 +279,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Umrechnungs-PDF',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
+        href: '/knowledge-catalog/number-system-conversion-table/',
       },
     ],
     pageLinks: [
@@ -318,7 +310,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Calculadora com solução',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
+        href: '/knowledge-catalog/number-system-converter-with-steps/',
       },
       {
         label: 'Calculadora de bases',
@@ -330,7 +322,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'PDF de conversão',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
+        href: '/knowledge-catalog/number-system-conversion-table/',
       },
     ],
     pageLinks: [
@@ -361,7 +353,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'Calcolatrice con soluzione',
-        href: '/knowledge-catalog/number-system-conversion-calculator-with-solution/',
+        href: '/knowledge-catalog/number-system-converter-with-steps/',
       },
       {
         label: 'Calcolatrice di basi',
@@ -373,7 +365,7 @@ export const footerUi: Record<Locale, FooterUi> = {
       },
       {
         label: 'PDF di conversione',
-        href: '/knowledge-catalog/number-system-conversion-pdf/',
+        href: '/knowledge-catalog/number-system-conversion-table/',
       },
     ],
     pageLinks: [

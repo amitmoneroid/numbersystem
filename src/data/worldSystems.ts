@@ -276,7 +276,7 @@ export const nuances: Nuance[] = [
     body:
       'English retired "milliard" in the 1970s and moved "billion" down to 10⁹. French (milliard), German (Milliarde), Dutch (miljard) and Italian (miliardo) did not, so their "billion" still begins at 10¹².',
     example: '1 milliard = 1 Milliarde = 1 billion = 10⁹. 1 billion = 1 Billion = 10¹².',
-    guideSlug: 'number-system-conversion-calculator-with-solution',
+    guideSlug: 'number-system-converter-with-steps',
   },
   {
     id: 'indian-lakh',

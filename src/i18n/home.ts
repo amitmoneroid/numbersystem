@@ -211,7 +211,7 @@ export const localizedHome: Record<Exclude<Locale, 'en'>, LocalizedHome> = {
         },
         {
           label: 'PDF de conversión imprimible',
-          href: '/knowledge-catalog/number-system-conversion-pdf/',
+          href: '/knowledge-catalog/number-system-conversion-table/',
         },
         {
           label: 'Calculadora de bases',
@@ -376,7 +376,7 @@ export const localizedHome: Record<Exclude<Locale, 'en'>, LocalizedHome> = {
         },
         {
           label: 'PDF de conversion à imprimer',
-          href: '/knowledge-catalog/number-system-conversion-pdf/',
+          href: '/knowledge-catalog/number-system-conversion-table/',
         },
         {
           label: 'Calculatrice de bases',
@@ -541,7 +541,7 @@ export const localizedHome: Record<Exclude<Locale, 'en'>, LocalizedHome> = {
         },
         {
           label: 'Umrechnungs-PDF zum Ausdrucken',
-          href: '/knowledge-catalog/number-system-conversion-pdf/',
+          href: '/knowledge-catalog/number-system-conversion-table/',
         },
         {
           label: 'Basisrechner',
@@ -706,7 +706,7 @@ export const localizedHome: Record<Exclude<Locale, 'en'>, LocalizedHome> = {
         },
         {
           label: 'PDF de conversão para imprimir',
-          href: '/knowledge-catalog/number-system-conversion-pdf/',
+          href: '/knowledge-catalog/number-system-conversion-table/',
         },
         {
           label: 'Calculadora de bases',
@@ -871,7 +871,7 @@ export const localizedHome: Record<Exclude<Locale, 'en'>, LocalizedHome> = {
         },
         {
           label: 'PDF di conversione da stampare',
-          href: '/knowledge-catalog/number-system-conversion-pdf/',
+          href: '/knowledge-catalog/number-system-conversion-table/',
         },
         {
           label: 'Calcolatrice di basi',

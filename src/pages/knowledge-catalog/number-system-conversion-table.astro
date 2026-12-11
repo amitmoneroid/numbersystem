@@ -6,14 +6,19 @@ import { guides } from '../../data/guides';
 import { scaleRows } from '../../data/scales';
 
 const guide = guides.find((g) => g.slug === 'number-system-conversion-table')!;
+const pdfPath = '/number-system-conversion-table.pdf';
 
 const toc = [
+  { id: 'download', label: 'Download the PDF' },
+  { id: 'inside', label: 'What is inside the PDF' },
+  { id: 'chart-63', label: 'PDF chart 0–63' },
   { id: 'full-grid', label: '0–255 grid' },
   { id: 'scale-table', label: 'Indian vs International' },
   { id: 'how-to-read', label: 'How to read the table' },
   { id: 'powers', label: 'Powers of two' },
   { id: 'world-table', label: 'World systems' },
   { id: 'patterns', label: 'Patterns to memorise' },
+  { id: 'classroom', label: 'Classroom use' },
 ];
 
 const faqs = [
@@ -37,6 +42,21 @@ const faqs = [
     answer:
       'Binary, octal, decimal and hexadecimal are the four bases used in computing and digital logic. Each row lets you translate between them without arithmetic, and the powers-of-two table explains why the boundaries fall where they do.',
   },
+  {
+    question: 'Is the number system conversion PDF free to download and print?',
+    answer:
+      'Yes. The two-page PDF is free, needs no email address, and is formatted for A4 and US Letter printing. It can be copied for classroom use.',
+  },
+  {
+    question: 'What does the PDF contain?',
+    answer:
+      'Page 1 has decimal, binary, octal and hexadecimal values from 0 to 63 plus a powers-of-two reference. Page 2 has the two conversion methods with worked examples, the Indian versus International scale table, and a “where billion changes meaning” sheet for ten languages.',
+  },
+  {
+    question: 'Does the PDF include lakh and crore conversions?',
+    answer:
+      'Yes. The scale table maps 10³, 10⁵, 10⁶, 10⁷, 10⁹, 10¹¹, 10¹² and 10¹⁵ across both systems, including the anchors 1 million = 10 lakh, 1 billion = 1 arab = 100 crore, and 1 trillion = 1 lakh crore.',
+  },
 ];
 
 const scaleTable = scaleRows();
@@ -51,8 +71,73 @@ const powers = [
 ];
 ---
 
-<GuideLayout guide={guide} toc={toc} faqs={faqs} toolHref="#full-grid" toolLabel="Jump to the 0–255 table">
-  <h2 id="full-grid">Number System Converter table, 0-255</h2>
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'DigitalDocument',
+    name: 'Number System Conversion Table PDF',
+    description: 'Two-page printable chart: decimal, binary, octal and hexadecimal 0–63, powers of two, Indian and International scales, and world numbering benchmarks.',
+    url: `https://numbersystemconverter.com${pdfPath}`,
+    encodingFormat: 'application/pdf',
+    fileFormat: 'application/pdf',
+    contentSize: '23 KB',
+    numberOfPages: 2,
+    isAccessibleForFree: true,
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    publisher: { '@id': 'https://numbersystemconverter.com/#organization' },
+  })} />
+</Fragment>
+
+<GuideLayout
+  guide={guide}
+  toc={toc}
+  faqs={faqs}
+  toolHref={pdfPath}
+  toolLabel="Download the PDF (23 KB)"
+  ctaCopy="Print the chart, or keep this page open for the full 0–255 grid."
+>
+  <h2 id="download">Download the two-page table as a PDF</h2>
+  <div class="answer-box download-box">
+    <div>
+      <strong>Number System Conversion Table (PDF · 2 pages · 23 KB)</strong>
+      <p>0–63 in four bases · powers of two · Indian vs International scales · world numbering benchmarks</p>
+    </div>
+    <a class="download-btn" href={pdfPath} download>Download the 2-page PDF</a>
+  </div>
+  <p>
+    The full grid below extends the printable <strong>number system conversion PDF</strong> from its 0–63 chart to the complete 0–255 byte range. The PDF itself is two pages, needs no login and captures no email address. Print it once and keep it beside the keyboard; it covers the values most conversions actually use, plus the scaling rules behind lakh and crore.
+  </p>
+  <p class="note">
+    Print settings that work: A4 or US Letter, portrait, 100% scale, no “fit to page”. The charts are drawn in Courier so columns stay aligned at any printer resolution.
+  </p>
+
+  <h2 id="inside">What is inside the PDF</h2>
+  <h3>Page 1 — the conversion chart</h3>
+  <ul>
+    <li>Decimal, binary, octal and hexadecimal for <strong>0 to 63</strong>, in two side-by-side blocks.</li>
+    <li>Leading zeros preserved, so each binary row is six bits and each hex row is two digits.</li>
+    <li>A powers-of-two reference from 2⁰ to 2⁴⁰.</li>
+    <li>A one-line reminder that hex digits A–F represent 10–15.</li>
+  </ul>
+  <h3>Page 2 — methods and world scales</h3>
+  <ul>
+    <li>The two conversion methods with worked examples: 156 → 10011100 and 1A.8₁₆ → 26.5.</li>
+    <li>The Indian ⇄ International scale table from 10³ to 10¹⁵.</li>
+    <li>A “where billion changes meaning” sheet covering Portuguese (both variants), Spanish, French, German, Japanese, Chinese, Korean, Russian, Turkish and Arabic.</li>
+  </ul>
+
+  <h2 id="chart-63">The PDF’s 0–63 chart, as an accessible table</h2>
+  <p>
+    The printed chart covers 0 to 63, with each binary row padded to six bits and each hex row to two digits. The table below is the accessible HTML equivalent: every cell is selectable text, which is easier to copy and easier for a screen reader than a flat PDF.
+  </p>
+  <BaseTable to={63} caption="Values 0–63 in decimal, 6-bit binary, 3-digit octal and 2-digit hexadecimal — the same grid printed on page 1 of the PDF." />
+  <h3>Why the PDF chart stops at 63</h3>
+  <p>
+    Sixty-four values cover every six-bit pattern, every octal pair and every two-digit hex value — the range where hand conversions are most common. The full 0–255 byte range follows below.
+  </p>
+
+  <h2 id="full-grid">The full 0–255 table</h2>
   <p>
     The full byte range in one place. Binary is shown as eight bits and hexadecimal as two digits, which is how they appear in code, colour values and memory dumps. Scroll the panel to reach the higher values.
   </p>
@@ -152,7 +237,50 @@ const powers = [
     <li><strong>1 million = 10 lakh; 1 billion = 1 arab = 100 crore.</strong> Derive every other conversion from these two anchors.</li>
     <li><strong>“Billion” is not universal.</strong> In Spanish, French and European Portuguese it means 10¹²; in English and Brazilian Portuguese it means 10⁹.</li>
   </ol>
+  <h2 id="classroom">Using the table in a classroom or study plan</h2>
+  <ol>
+    <li><strong>Start with the 0–15 grid.</strong> Ask students to cover the hex column and predict each value before revealing it.</li>
+    <li><strong>Do one conversion both ways.</strong> 156 → binary, then binary → 156. If the two answers agree, the method is understood.</li>
+    <li><strong>Introduce fractions on one example only.</strong> 0.6875 → 0.1011 is short enough to finish by hand.</li>
+    <li><strong>Switch systems, not bases.</strong> Convert 1 billion to arab and crore, then to Portuguese and Japanese, and discuss why the digits do not change but the words do.</li>
+    <li><strong>Use the grid as a reference, not a worksheet.</strong> The step-by-step panels in the <a href="/knowledge-catalog/number-system-converter-with-steps/">worked examples guide</a> are the practice.</li>
+  </ol>
   <p>
-    For printable versions of these tables, download the <a href="/knowledge-catalog/number-system-conversion-pdf/">number system conversion PDF</a>. For the method behind each cell, start with the <a href="/knowledge-catalog/number-system-converter-with-steps/">converter with steps</a>.
+    For the method behind each cell, read the <a href="/knowledge-catalog/number-system-converter-with-steps/">worked examples, with every step shown</a>.
   </p>
 </GuideLayout>
+
+<style>
+  .download-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+  .download-box p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--color-body);
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius-sm);
+    background: var(--color-ink);
+    color: var(--color-canvas);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .download-btn:hover {
+    color: var(--color-canvas);
+    opacity: 0.85;
+  }
+</style>

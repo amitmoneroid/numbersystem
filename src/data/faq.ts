@@ -27,7 +27,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Is there a number system conversion table PDF?',
     answer:
-      'Yes — a free two-page PDF with 0–63 in four bases, powers of two, the lakh/crore scale table and world numbering benchmarks. <a href="/knowledge-catalog/number-system-conversion-pdf/">Download the number system conversion PDF</a>.',
+      'Yes — a free two-page PDF with 0–63 in four bases, powers of two, the lakh/crore scale table and world numbering benchmarks. <a href="/knowledge-catalog/number-system-conversion-table/">Download it from the conversion table page</a>.',
   },
   {
     question: 'How do you convert a number into the International system?',

@@ -1,23 +1,30 @@
 {
-  "version": 1,
   "skills": {
+    "adsense-site-auditor": {
+      "commit": "6dd92f4cbba4b83c3c55fe305336e37eac87e98e",
+      "computedHash": "2d29cb79f79c2bf5ad9c4bee7a2c583d808faa3d5d6f9859fa2a439a70fee7fd",
+      "skillPath": "adsense-site-auditor/SKILL.md",
+      "source": "yantoumu/adsense-site-auditor-skill",
+      "sourceType": "github"
+    },
     "google-search-console": {
-      "source": "kostja94/marketing-skills",
-      "sourceType": "github",
+      "computedHash": "3f07c39837a8cc079d40707c9fc313dafa237deee158f4240fe0d3b7f62d840a",
       "skillPath": "skills/analytics/seo/google-search-console/SKILL.md",
-      "computedHash": "69869587bff3a8cb988783f2aafe5a5ba64295364ab4e16312f053a023367b13"
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
     },
     "tailwind-4-docs": {
-      "source": "lombiq/tailwind-agent-skills",
-      "sourceType": "github",
+      "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee",
       "skillPath": "skills/tailwind-4-docs/SKILL.md",
-      "computedHash": "4900f575f24641b1af459cda37cbb8438ecf3f8f1a63148384197cb730895093"
+      "source": "lombiq/tailwind-agent-skills",
+      "sourceType": "github"
     },
     "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": "f3bc47f890f42a44db1007ab390709ec368e4b8c089baee6b0007182236ac474"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

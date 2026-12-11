@@ -4,7 +4,7 @@ A static Astro site for number system conversion:
 
 - base 2–36 conversion (binary, octal, decimal, hex) with positional expansion and repeated division shown;
 - Indian ⇄ International naming conversion (lakh, crore, arab ⇄ million, billion, trillion);
-- six keyword guides under `/knowledge-catalog/`, a 0–255 conversion table, and a printable two-page PDF.
+- three task-focused guides under `/knowledge-catalog/`, including a 0–255 conversion table and a printable two-page PDF.
 
 Live: https://numbersystemconverter.com/
 
@@ -29,12 +29,15 @@ src/
 │   ├── index.astro    Naming-first converter hero + base tab
 │   └── knowledge-catalog/
 │       ├── number-system-converter-with-steps.astro
-│       ├── number-system-conversion-calculator-with-solution.astro
-│       ├── number-system-conversion-pdf.astro
-│       ├── base-converter-calculator.astro
-│       └── number-system-conversion-table.astro
+│       ├── number-system-conversion-table.astro
+│       └── base-converter-calculator.astro
 └── styles/global.css
 ```
+
+The guide set is deliberately small: one page per reader task. Do not add a
+keyword variant of an existing guide — extend the page that already answers the
+question. `scripts/verify-adsense-structure.mjs` fails the build if a retired
+page, dead guide link, locale duplicate, or the old promo block returns.
 
 Public assets include `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`,
 `number-system-conversion-table.pdf`, `sw.js`, `_headers`, `_routes.json` and `_redirects`.

@@ -79,8 +79,12 @@ export const nonDefaultLocales = locales.filter(
   (locale): locale is Exclude<Locale, 'en'> => locale !== defaultLocale,
 );
 
-/** English paths that exist in every locale. Extend when a page is translated. */
-export const translatedPaths = new Set<string>(['/']);
+/**
+ * English paths that exist in every locale. Empty until the translated pages
+ * are real: the auto-translated locale homes were removed after the AdSense
+ * content review, so nothing should advertise an alternate language version.
+ */
+export const translatedPaths = new Set<string>();
 
 export function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);

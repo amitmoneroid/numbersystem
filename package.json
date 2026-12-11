@@ -7,9 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/verify-numerals.mjs",
+    "prebuild": "node scripts/verify-numerals.mjs && node scripts/verify-adsense-structure.mjs",
     "verify:numbers": "node scripts/verify-numerals.mjs",
+    "verify:structure": "node scripts/verify-adsense-structure.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/verify-dist.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler pages deploy dist",
     "indexnow": "node scripts/indexnow.mjs",

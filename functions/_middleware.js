@@ -11,6 +11,25 @@ const WWW_HOST = `www.${CANONICAL_HOST}`;
 // links resolve in one 301 instead of two.
 const LEGACY_REDIRECTS = new Map([
   ['/knowledge-catalog/number-system-converter-online', '/'],
+  // Consolidated guide pages (AdSense content review, December 2026).
+  [
+    '/knowledge-catalog/number-system-conversion-calculator-with-solution',
+    '/knowledge-catalog/number-system-converter-with-steps/',
+  ],
+  [
+    '/knowledge-catalog/number-system-conversion-pdf',
+    '/knowledge-catalog/number-system-conversion-table/',
+  ],
+  [
+    '/knowledge-catalog/international-numbering-system-food-additives',
+    '/knowledge-catalog/',
+  ],
+  // Auto-translated locale homes were removed; send any inbound link home.
+  ['/es', '/'],
+  ['/fr', '/'],
+  ['/de', '/'],
+  ['/pt', '/'],
+  ['/it', '/'],
 ]);
 
 /**

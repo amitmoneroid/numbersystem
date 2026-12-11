@@ -1,6 +1,7 @@
 ---
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import BaseConverter from '../../components/BaseConverter.astro';
+import BaseTable from '../../components/BaseTable.astro';
 import WorldSystemsTable from '../../components/WorldSystemsTable.astro';
 import { guides } from '../../data/guides';
 
@@ -10,10 +11,14 @@ const toc = [
   { id: 'what-steps-mean', label: 'What “with steps” means' },
   { id: 'decimal-to-binary', label: 'Decimal to binary' },
   { id: 'binary-to-decimal', label: 'Binary to decimal' },
+  { id: 'positional-expansion', label: 'Positional expansion' },
+  { id: 'repeated-division', label: 'Repeated division' },
+  { id: 'fractions', label: 'Fractions' },
   { id: 'try-it', label: 'Try the converter' },
   { id: 'across-systems', label: 'Steps across naming systems' },
   { id: 'world-benchmark', label: 'World benchmark' },
   { id: 'nuances', label: 'Five nuances' },
+  { id: 'reference-grid', label: 'Reference grid' },
   { id: 'checking', label: 'Check your answer' },
 ];
 
@@ -37,6 +42,26 @@ const faqs = [
     question: 'Which base do programmers use for colour codes?',
     answer:
       'Hexadecimal. A CSS colour such as <code>#FF8800</code> packs three bytes into six hex digits. Each hex digit maps to exactly four binary bits, so <code>FF</code> is <code>1111 1111</code> — which is why hex is compact and still readable as binary.',
+  },
+  {
+    question: 'What is a number system conversion calculator with solution?',
+    answer:
+      'A calculator with solution returns the result <em>and</em> the method: the positional weights that produce the decimal value, and the division chain that produces the target base. That makes the answer checkable and teachable, which is why it is the format exams and code reviews expect.',
+  },
+  {
+    question: 'How do you convert 255 to hexadecimal with a solution?',
+    answer:
+      'Divide repeatedly by 16: 255 ÷ 16 = 15 remainder 15 (F); 15 ÷ 16 = 0 remainder 15 (F). Read bottom-to-top: <strong>FF</strong>. In binary the same value is 11111111, because each hex digit maps to four bits.',
+  },
+  {
+    question: 'Why does 0.1 decimal not convert exactly to binary?',
+    answer:
+      '0.1 has no finite binary expansion — it becomes 0.0001100110011… repeating. Any calculator that prints a fixed number of fraction digits is rounding, not failing. The step list should show the repetition so the rounding is visible.',
+  },
+  {
+    question: 'Can a solution show the lakh/crore conversion too?',
+    answer:
+      'Yes, but the steps are multiplicative rather than divisional. For example, 2.5 billones (Spanish, 10¹²) = 2.5 × 10¹² = 2,500,000,000,000; divide by 10¹² for lakh crore → <strong>2.5 lakh crore</strong>.',
   },
 ];
 ---
@@ -98,6 +123,57 @@ const faqs = [
     </tbody>
   </table>
   <p>128 + 16 + 8 + 4 = <strong>156</strong>. The two directions agree, which is the check that matters in an exam or a code review.</p>
+
+  <h2 id="positional-expansion">Method 1: positional expansion (any base → decimal)</h2>
+  <p>
+    Each digit is multiplied by the base raised to its position, counting from zero at the right of the integer part. Negative positions apply to the fraction.
+  </p>
+
+  <h3>Worked solution: 1A.8₁₆ → decimal</h3>
+  <ol>
+    <li>Digit <code>1</code> at position 1: <code>1 × 16¹ = 16</code></li>
+    <li>Digit <code>A</code> (10) at position 0: <code>10 × 16⁰ = 10</code></li>
+    <li>Digit <code>8</code> at position −1: <code>8 × 16⁻¹ = 0.5</code></li>
+    <li>Sum: <code>16 + 10 + 0.5 = 26.5</code></li>
+  </ol>
+  <p>Answer: <strong>1A.8₁₆ = 26.5₁₀</strong>. The same expansion works for octal (<code>777₈</code>), binary (<code>10011100₂</code>) and base 36.</p>
+
+  <h2 id="repeated-division">Method 2: repeated division (decimal → any base)</h2>
+  <p>
+    Divide the integer part by the target base, record the remainder, and continue with the quotient until it reaches zero. Read the remainders bottom-to-top. For radix breadth beyond the four common bases, see the <a href="/knowledge-catalog/base-converter-calculator/">base converter guide</a>.
+  </p>
+
+  <h3>Worked solution: 173₁₀ → hexadecimal</h3>
+  <ol>
+    <li><code>173 ÷ 16 = 10</code>, remainder <strong>13 → D</strong></li>
+    <li><code>10 ÷ 16 = 0</code>, remainder <strong>10 → A</strong></li>
+  </ol>
+  <p>Read bottom-to-top: <strong>AD</strong>. Cross-check with binary: <code>1010 1101</code>, and with octal: <code>255₈</code>.</p>
+
+  <h3>Worked solution: 200₁₀ → binary</h3>
+  <ol>
+    <li><code>200 ÷ 2 = 100</code>, remainder 0</li>
+    <li><code>100 ÷ 2 = 50</code>, remainder 0</li>
+    <li><code>50 ÷ 2 = 25</code>, remainder 0</li>
+    <li><code>25 ÷ 2 = 12</code>, remainder 1</li>
+    <li><code>12 ÷ 2 = 6</code>, remainder 0</li>
+    <li><code>6 ÷ 2 = 3</code>, remainder 0</li>
+    <li><code>3 ÷ 2 = 1</code>, remainder 1</li>
+    <li><code>1 ÷ 2 = 0</code>, remainder 1</li>
+  </ol>
+  <p>Read bottom-to-top: <strong>11001000₂</strong> = 128 + 64 + 8 = 200. The forward and reverse directions agree.</p>
+
+  <h2 id="fractions">Fractions: the part most calculators hide</h2>
+  <p>
+    For the fractional part, multiply by the target base and take the integer carry, then repeat with what remains. Read the carries top-to-bottom.
+  </p>
+  <ol>
+    <li><code>0.6875 × 2 = 1.375</code> → carry <strong>1</strong>, remainder 0.375</li>
+    <li><code>0.375 × 2 = 0.75</code> → carry <strong>0</strong>, remainder 0.75</li>
+    <li><code>0.75 × 2 = 1.5</code> → carry <strong>1</strong>, remainder 0.5</li>
+    <li><code>0.5 × 2 = 1.0</code> → carry <strong>1</strong>, remainder 0</li>
+  </ol>
+  <p>Answer: <strong>0.6875₁₀ = 0.1011₂</strong>. When the remainder never reaches zero — as with 0.1 — the solution should say so and show the repeating block rather than pretending the expansion terminated.</p>
 
   <h2 id="try-it">Try the converter, with the steps visible</h2>
   <p>
@@ -180,6 +256,18 @@ const faqs = [
     The Indian scale runs 10⁵ lakh, 10⁷ crore, 10⁹ arab, 10¹¹ kharab, 10¹³ neel, 10¹⁵ padma, 10¹⁷ shankh. Because the steps are hundreds, not thousands, a number such as 12,34,56,789 has four groups where International formatting has three.
   </p>
 
+  <h2 id="reference-grid">The 0–15 grid behind most solutions</h2>
+  <p>
+    Base conversion does not depend on language. Radix and naming are separate axes: if a solution crosses a language boundary, check the 10⁹/10¹² split in the
+    <a href="/knowledge-catalog/number-system-conversion-table/#world-table">world numbering table</a>, then come back to the base arithmetic. The 0–15 grid is the working set for most classroom solutions.
+  </p>
+  <BaseTable to={15} caption="Decimal, binary, octal and hexadecimal for 0–15 — the working set behind most solutions." />
+
+  <h3>Fractions: state the rounding rule</h3>
+  <p>
+    0.1 in decimal is 0.000110011… in binary. Any solution that prints a finite string is rounding; the honest format is to show the repeating block and state how many digits were kept. The same applies to 0.2, 0.3 and any fraction whose denominator has a prime factor other than the target base’s.
+  </p>
+
   <h2 id="checking">How to check any conversion in three moves</h2>
   <ol>
     <li><strong>Identify the base or the scale.</strong> Base 2, 8, 10, 16 — or lakh/crore versus million/billion.</li>
@@ -190,8 +278,7 @@ const faqs = [
     If you only remember one anchor, remember this pair: <strong>1 million = 10 lakh</strong> and <strong>1 billion = 1 arab = 100 crore</strong>. Every other lakh/crore conversion can be derived from them.
   </p>
   <p class="note">
-    Next: the <a href="/knowledge-catalog/number-system-conversion-calculator-with-solution/">calculator with solution</a> guide formats these steps as a full worked answer, the
-    <a href="/knowledge-catalog/base-converter-calculator/">base converter calculator</a> covers base 2–36 in depth, and the
-    <a href="/knowledge-catalog/number-system-conversion-table/">conversion table</a> lists the values in one grid.
+    Next: the <a href="/knowledge-catalog/base-converter-calculator/">base converter guide</a> covers base 2–36 in depth, and the
+    <a href="/knowledge-catalog/number-system-conversion-table/">conversion table</a> lists the values in one grid, with a printable PDF.
   </p>
 </GuideLayout>

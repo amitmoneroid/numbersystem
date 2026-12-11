@@ -9,7 +9,6 @@ import {
   hreflangCluster,
   isLocale,
   localeMeta,
-  locales,
 } from '../i18n/routing';
 
 interface Crumb {
@@ -63,15 +62,14 @@ const {
   faqItems = [],
   breadcrumbs = [],
   datePublished = '2026-07-27',
-  dateModified = '2026-11-06',
+  dateModified = '2026-12-11',
   locale: localeProp,
 } = Astro.props;
 
 const locale = isLocale(localeProp) ? localeProp : defaultLocale;
 const currentLocale = localeMeta[locale];
-const alternateLocales = locales
-  .filter((code) => code !== locale)
-  .map((code) => localeMeta[code].ogLocale);
+// No translated pages are published, so there are no alternate OG locales.
+const alternateLocales: string[] = [];
 
 // Self-referencing hreflang cluster + x-default, emitted only for pages that
 // have translated counterparts (see src/i18n/routing.ts).
@@ -110,7 +108,7 @@ const graph: Record<string, unknown>[] = [
       '@type': 'ContactPoint',
       contactType: 'customer support',
       url: 'https://numbersystemconverter.com/contact/',
-      availableLanguage: locales.map((code) => localeMeta[code].htmlLang),
+      availableLanguage: [localeMeta[defaultLocale].htmlLang],
     },
     knowsAbout: [
       'Number system conversion',
@@ -137,7 +135,7 @@ const graph: Record<string, unknown>[] = [
     url: 'https://numbersystemconverter.com/',
     name: siteName,
     publisher: { '@id': organizationId },
-    inLanguage: locales.map((code) => localeMeta[code].htmlLang),
+    inLanguage: [localeMeta[defaultLocale].htmlLang],
   },
   {
     '@type': 'WebPage',
@@ -150,7 +148,7 @@ const graph: Record<string, unknown>[] = [
     mainEntity: includeAppSchema ? { '@id': `${canonicalURL}#app` } : { '@id': organizationId },
     reviewedBy: {
       '@type': 'Organization',
-      name: 'NumSys editorial team',
+      name: 'Spaarc Digital editorial team',
       parentOrganization: { '@type': 'Organization', name: 'Spaarc Digital' },
       url: 'https://numbersystemconverter.com/about/#author',
     },
@@ -270,7 +268,7 @@ if (faqItems.length > 0) {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="robots" content={robots} />
-		<meta name="author" content="NumSys editorial team at Spaarc Digital" />
+		<meta name="author" content="Spaarc Digital editorial team" />
 		<link rel="canonical" href={canonicalURL} />
 
 		<!-- hreflang: every translated language plus x-default (English) -->

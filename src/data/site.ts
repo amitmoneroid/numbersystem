@@ -9,11 +9,11 @@ export const publisher = {
   url: 'https://www.spaarcdigital.com/',
   email: 'hello@numbersystemconverter.com',
   correctionsEmail: 'feedback@numbersystemconverter.com',
-  editorialTeam: 'NumSys editorial team at Spaarc Digital',
+  editorialTeam: 'Spaarc Digital editorial team',
 } as const;
 
 /** Latest editorial review across the site. Update when guides are re-checked. */
-export const siteLastUpdated = '2026-11-06';
+export const siteLastUpdated = '2026-12-11';
 
 /** Human-readable date in the visitor's locale, for the footer. */
 export function formatReviewDate(locale: string, isoDate: string = siteLastUpdated): string {
